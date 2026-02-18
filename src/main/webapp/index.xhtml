@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"      
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <head>
+        <!-- CSS only -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous"/>
+        <!-- JavaScript Bundle with Popper -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
+        <!-- Fonts -->
+        <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet"/>
+
+        <!-- Icons -->
+        <link href="../assets/css/nucleo-icons.css" rel="stylesheet" />
+        <link href="../assets/css/nucleo-svg.css" rel="stylesheet" />
+
+        <!-- Font Awesome Icons -->
+        <script src="https://kit.fontawesome.com/42d5adcbca.js" crossorigin="anonymous"></script>
+    </head>
+
+
+    <h:body>
+        <ui:composition template="Client/header.xhtml">
+            <ui:define name="content">
+                <h:form>
+                    <div class="container-fluid py-3">
+                    <div class="row row-cols-1 row-cols-4 g-3">
+                        <p:repeat value="#{animeCDI.animes}" var="anime">
+                        <div class="col">
+                            <div class="card h-100">
+                                <img src="#{anime.poster}" class="card-img-top w-75 img-thumbnail mx-auto" alt="..." />
+                                <div class="card-body">
+                                    <h5 class="card-title">#{anime.title} (#{anime.catid.catname})</h5>
+                                    <h6 class="card-category text-primary">#{anime.keywords}</h6>
+                                    <p class="card-text">#{anime.description.substring(0, 75)}... <h:commandLink value="View More" action="#{animeCDI.redirectDetails(anime.animeid)}"/></p>
+                                </div>
+                            </div>
+                        </div>
+                        </p:repeat>
+                    </div>
+                    </div>
+                </h:form>
+            </ui:define>
+        </ui:composition>
+    </h:body>                    
+</html>

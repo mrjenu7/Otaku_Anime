@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Facelet Title</title>
+    </h:head>
+    <h:body>
+        <ui:composition template="Client/header.xhtml">
+            <ui:define name="content">
+                <h:form>
+                    <div class="card border-bottom pt-3">
+                        <nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb" class="mx-3">
+                            <ol class="breadcrumb mx-3">
+                                <li class="breadcrumb-item">Home</li>
+                                <li class="breadcrumb-item active" aria-current="page">Anime Details</li>
+                            </ol>
+                        </nav>
+                    </div>
+                    <div class="card border-0 my-0">
+                        <div class="card-body">    
+                            <div class="row px-4 py-3">
+                                <div class="col-md-3">
+                                    <img src="#{animeCDI.anime.poster}" alt="#{animeCDI.anime.title}" width="200px"/>
+                                </div>
+                                <div class="col-md-9">
+                                    <table class="table table-borderless">
+                                        <tbody>
+                                            <tr>
+                                                <td><h:outputLabel value="Title" styleClass="h6"/></td>
+                                                <td><h:outputLabel value="#{animeCDI.anime.title}"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td><h:outputLabel value="Category" styleClass="h6"/></td>
+                                                <td><h:outputLabel value="#{animeCDI.anime.catid.catname}"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td><h:outputLabel value="Episodes" styleClass="h6"/></td>
+                                                <td><h:outputLabel value="#{animeCDI.anime.episodes}"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td><h:outputLabel value="Release Date" styleClass="h6"/></td>
+                                                <td><h:outputLabel value="#{animeCDI.anime.releaseDate}"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td><h:outputLabel value="Keywords" styleClass="h6"/></td>
+                                                <td><h:outputLabel value="#{animeCDI.anime.keywords}"/></td>
+                                            </tr> 
+                                            <tr>
+                                                <td><h:outputLabel value="Cast" styleClass="h6"/></td>
+                                                        <td><ul>
+                                                                <ui:repeat value="#{animeCDI.anime.animeCastList}" var="cast">
+                                                                    <li>
+                                                                        <h:outputLabel value="#{cast.castname}"/>
+                                                                    </li>
+                                                                </ui:repeat>
+                                                    </ul></td>
+                                            </tr>                                             
+                                            <tr>
+                                                <td><h:outputLabel value="Description" styleClass="h6"/></td>
+                                                <td><h:outputLabel value="#{animeCDI.anime.description}"/></td>
+                                            </tr>                                             
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="row px-4 py-3">
+                                <div class="my-2">
+                                    <h5>Reviews</h5>
+                                </div>
+                                <hr/>
+                                <div class="card border-0 my-2">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-11">
+                                                <h:inputText id="review" value="#{reviewCDI.review}" styleClass="form-control disabled"/>
+                                            </div>
+                                            <div class="col-md-1">
+                                                <h:commandButton value="Post" styleClass="btn btn-info disabled" action="#{animeCDI.postReview(animeCDI.anime.animeid)}"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>                      
+                </h:form>        
+            </ui:define>
+        </ui:composition>
+    </h:body>
+</html>

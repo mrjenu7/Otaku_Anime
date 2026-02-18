@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <head>
+        <title>Display Anime</title>
+    </head>
+
+    <h:body>
+
+        <ui:composition template="header.xhtml">
+            <ui:define name="content">
+                <h:form>
+                    <div class="card border-bottom pt-3">
+                        <nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb" class="mx-3">
+                            <ol class="breadcrumb mx-3">
+                                <li class="breadcrumb-item">Home</li>
+                                <li class="breadcrumb-item active" aria-current="page">Casts</li>
+                            </ol>
+                        </nav>
+                    </div>
+                    <div class="card border-0 my-0">
+                        <div class="card-body">    
+                            <div class="row mx-2 mb-3">
+                                <div class="col-md-2">
+                                    <p:commandButton id="add" value="+ Add New" action="#{castCDI.redirectAdd()}" styleClass="btn btn-outline-primary"/>
+                                </div>                                
+                            </div>
+                            <h:dataTable border="1" value="#{castCDI.casts}" var="cast" class="table table-hover">
+                                <h:column>
+                                    <f:facet name="header">Cast ID</f:facet>
+                                    <h:commandLink value="#{cast.getCastId()}" action="#{animeCDI.redirectDetails(anime.getAnimeid())}"/>
+                                </h:column>
+                                <h:column>
+                                    <f:facet name="header">Name</f:facet>
+                                    <h:outputLabel value="#{cast.getCastname()}" styleClass="h4"/>                                    
+                                </h:column>                                                                 
+                                <h:column>
+                                    <f:facet name="header" class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"/>
+                                    <p:commandButton id="edit" type="submit" icon="fa-solid fa-trash" value="Update" action="#{castCDI.redirectEdit(cast.getCastId())}" styleClass="btn btn-info"/>
+                                </h:column>
+                                <h:column>
+                                    <f:facet name="header" class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"/>
+                                    <p:commandButton id="remove" type="submit" icon="fa-solid fa-trash" value="Delete" action="#{castCDI.removeCast(cast.getCastId())}" styleClass="btn btn-danger"/>
+                                </h:column>            
+                            </h:dataTable>
+                        </div>
+                    </div>  
+                </h:form>
+            </ui:define>
+        </ui:composition>
+        <!-- End Navbar -->
+
+    </h:body>
+</html>
